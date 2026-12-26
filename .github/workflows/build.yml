@@ -1,0 +1,17 @@
+name: exe-yap
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: WarmDrive
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B b -A x64
+      - run: cmake --build b --config Release
+      - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WarmDrive-Kurulum
+          path: WarmDrive/out/WarmDrive-Kurulum.exe
